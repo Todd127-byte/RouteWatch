@@ -1,0 +1,40 @@
+HUBLINK LOCAL SERVICE FOR ROUTEWATCH - PERFORMANCE TASK 6
+
+This folder contains the instructor-provided fictional shipment service.
+It runs on your own Windows x64 computer. It does not need the university LAN
+or a separately installed .NET runtime. You do not need to build or modify it.
+
+1. Extract the ENTIRE RouteWatch student package to a normal folder. Keep the
+   HubLink-Service folder alongside Start-HubLink.cmd and the 5081 launcher.
+2. Double-click Start-HubLink.cmd. Keep its window open while using RouteWatch.
+3. To check that it works, open this URL in a browser:
+
+   http://127.0.0.1:5080/api/shipments?branchCode=BR-001
+
+   It should show a JSON response containing five fictional shipments. Use
+   http://127.0.0.1:5080 as the Service address in RouteWatch and BR-001 as
+   the branch. The data is stored in the service on your own computer.
+4. To stop the service, close its window or press Ctrl+C there. Stopping your
+   own local copy can be used to test how RouteWatch handles an unavailable
+   service. Restart it when you need it again.
+
+MA-01: With the service running, select 'Use delay test (MA-01)' in
+RouteWatch and refresh. HubLink will wait about 10 seconds before responding.
+Check that the window remains responsive. Clear the checkbox afterward. The
+complete manual verification steps are in Student-Setup-and-Verification.md.
+
+IF PORT 5080 IS ALREADY IN USE
+
+Close the unsuccessful service window. Double-click Start-HubLink-5081.cmd
+instead, and use http://127.0.0.1:5081 as the RouteWatch service address.
+Replace 5080 with 5081 in the browser URL as well. Do not stop an unknown
+process merely to free a port.
+
+After the package is downloaded and fully extracted, this service works
+offline. Building or publishing RouteWatch may still require internet access
+to restore the .NET SDK, NuGet packages, or Windows runtime packs. Each
+student computer using localhost must run its own copy of the service.
+
+For the response fields, branch codes, and controlled test modes, see
+HubLink-Student-API-Reference.md. The automated xUnit cases use the supplied
+fake HTTP infrastructure and do not require this service to be running.
